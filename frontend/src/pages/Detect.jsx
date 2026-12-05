@@ -24,6 +24,9 @@ function Detect() {
   const [status, setStatus] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const [loading, setLoading] = useState(false);
+const [result, setResult] = useState(null); 
+
   const tabs = [
     { id: "message", label: "Message Scan", icon: MessageSquare },
     { id: "url", label: "URL Scan", icon: Globe },
@@ -40,26 +43,52 @@ const CurrentIcon = currentTab.icon;
     setSelectedFile(null);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    if (activeTab === "message" && !message.trim()) {
-      setStatus("Please enter a message to analyse.");
-      return;
+  setStatus("");
+  setResult(null);
+
+  if (activeTab !== "message") {
+    setStatus("AI message analysis is currently available. Other scanners are coming soon.");
+    return;
+  }
+
+  if (!message.trim()) {
+    setStatus("Please enter a message to analyse.");
+    return;
+  }
+
+  try {
+    setLoading(true);
+
+    const response = await fetch(
+      "http://127.0.0.1:8000/analyze-message",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Analysis failed.");
     }
 
-    if (activeTab === "url" && !url.trim()) {
-      setStatus("Please enter a URL to analyse.");
-      return;
-    }
+    setResult(data);
 
-    if ((activeTab === "file" || activeTab === "voice") && !selectedFile) {
-      setStatus("Please select a file first.");
-      return;
-    }
+  } catch (error) {
+    setStatus(error.message || "Unable to connect to server.");
+  } finally {
+    setLoading(false);
+  }
+};
 
-    setStatus("Input received! AI analysis integration is our next step.");
-  };
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
@@ -317,12 +346,46 @@ const CurrentIcon = currentTab.icon;
                 </div>
               )}
 
-              <button type="submit" className="analyse-button">
-                Submit for Analysis
-                <ArrowRight size={19} />
-              </button>
+              
+<button
+  type="submit"
+  className="analyse-button"
+  disabled={loading}
+>
+  {loading ? "Analysing..." : "Analyse Now"}
+  {!loading && <ArrowRight size={19} />}
+</button>
+
 
             </form>
+
+
+{result && (
+  <div className="ai-result">
+    <h2>AI Analysis Result</h2>
+
+    <h3>Risk Level: {result.risk_level}</h3>
+
+    <h1>{result.risk_score}/100</h1>
+
+    <p>{result.summary}</p>
+
+    <h3>Warning Signs</h3>
+    <ul>
+      {result.warning_signs.map((item, index) => (
+        <li key={index}>{item}</li>
+      ))}
+    </ul>
+
+    <h3>Recommended Actions</h3>
+    <ul>
+      {result.recommended_actions.map((item, index) => (
+        <li key={index}>{item}</li>
+      ))}
+    </ul>
+  </div>
+)}
+
 
           </div>
 

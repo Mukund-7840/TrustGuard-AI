@@ -1006,3 +1006,40 @@ img {
     align-items: flex-start;
   }
 }
+
+
+
+.ai-result {
+  margin-top: 25px;
+  padding: 25px;
+  background: #1E3554;
+  color: #F3F5F8;
+  border: 1px solid #D6AA49;
+  border-radius: 12px;
+}
+
+.ai-result h2 {
+  color: #D6AA49;
+  margin-bottom: 18px;
+}
+
+.ai-result h3 {
+  margin: 16px 0 8px;
+  color: #D6AA49;
+}
+
+.ai-result h1 {
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.ai-result p,
+.ai-result li {
+  line-height: 1.7;
+  margin-bottom: 7px;
+}
+
+.analyse-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

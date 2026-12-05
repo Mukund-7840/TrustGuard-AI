@@ -1,6 +1,9 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from ai_service import analyze_message
 
 app = FastAPI(
     title="TrustGuard API",
@@ -16,6 +19,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+class MessageRequest(BaseModel):
+    message: str
+
+
 @app.get("/")
 def home():
     return {
@@ -23,8 +31,20 @@ def home():
         "status": "Running successfully"
     }
 
+
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy"
-    }
+    return {"status": "healthy"}
+
+
+@app.post("/analyze-message")
+def analyze_message_endpoint(request: MessageRequest):
+    try:
+        result = analyze_message(request.message)
+        return result
+
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=str(error))
