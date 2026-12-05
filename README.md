@@ -1,274 +1,365 @@
-# 🛡️ TrustGuard — AI-Powered Digital Fraud Detection & Prevention Platform
+# 🛡️ TrustGuard --- AI-Powered Digital Fraud Detection & Prevention
 
+```{=html}
 <p align="center">
-
+```
 **Stay Alert. Stay Protected.**
 
-An intelligent digital safety companion designed to help individuals identify potential online scams, phishing attempts and fraudulent digital communications using Artificial Intelligence.
+An AI-powered digital safety companion that helps people examine
+suspicious online communications, understand potential fraud indicators,
+and make safer decisions.
 
+```{=html}
 </p>
+```
 
----
+------------------------------------------------------------------------
+
+## Table of Contents
+
+-   [About the Project](#-about-the-project)
+-   [Problem Statement](#-problem-statement)
+-   [Chosen Challenge Vertical](#-chosen-challenge-vertical)
+-   [Target Persona](#-target-persona)
+-   [Our Solution](#-our-solution)
+-   [Key Features and Current Status](#-key-features-and-current-status)
+-   [Approach and Solution Logic](#-approach-and-solution-logic)
+-   [Decision-Making Logic](#-decision-making-logic)
+-   [How TrustGuard Works](#-how-trustguard-works)
+-   [System Architecture](#-system-architecture)
+-   [Technology Stack](#-technology-stack)
+-   [Project Structure](#-project-structure)
+-   [Getting Started](#-getting-started)
+-   [API Documentation](#-api-documentation)
+-   [Testing and Validation](#-testing-and-validation)
+-   [Security and Responsible Use](#-security-and-responsible-use)
+-   [Assumptions and Limitations](#-assumptions-and-limitations)
+-   [UI and Design Philosophy](#-ui-and-design-philosophy)
+-   [Live Deployment](#-live-deployment)
+-   [Future Scope and Roadmap](#-future-scope-and-roadmap)
+-   [Expected Impact](#-expected-impact)
+-   [Developer](#-developer)
+
+------------------------------------------------------------------------
 
 ## 📌 About the Project
 
-TrustGuard is an AI-powered digital fraud detection and prevention platform that aims to make online interactions safer by helping users identify suspicious digital content before they become victims of fraud.
+TrustGuard is an AI-powered digital fraud detection and prevention
+platform designed to help people identify potentially fraudulent digital
+communications before acting on them.
 
-With the rapid growth of digital payments, online banking, e-commerce, social media and instant messaging, cybercriminals are continuously developing new methods to deceive individuals. Fraudulent SMS messages, fake customer support calls, phishing websites, impersonation attempts and malicious documents have become common ways of targeting unsuspecting users.
+As digital payments, online banking, e-commerce, social media, and
+instant messaging become part of everyday life, cybercriminals continue
+to use increasingly convincing methods to deceive people. Fraudulent SMS
+messages, fake customer-support communications, phishing links,
+impersonation attempts, and suspicious documents can be difficult to
+distinguish from legitimate communications.
 
-Many people struggle to distinguish between legitimate communications and sophisticated scams, especially when fraudulent messages imitate trusted banks, government organisations, delivery services and other well-known institutions.
+TrustGuard aims to make this problem easier to navigate through a
+centralised interface where users can submit suspicious content for
+analysis. The current implementation connects a React-based frontend to
+a Python FastAPI backend, which uses Google's Gemini AI to analyse
+submitted messages and return a structured assessment.
 
-TrustGuard addresses this challenge by providing a unified platform where users can submit potentially suspicious content for intelligent analysis.
-
-The platform integrates Google's Gemini AI with a React-based interface and a Python-powered backend to analyse suspicious messages and generate understandable risk assessments, warning indicators and recommended safety actions.
-
-Rather than simply identifying suspicious content, TrustGuard aims to help users understand **why something may be dangerous and what they should do next.**
-
----
+The goal is not simply to label a message as safe or unsafe. TrustGuard
+aims to explain **which indicators may be concerning, why they matter,
+and what practical steps a user can take next.**
 
 ## 🎯 Problem Statement
 
-Digital fraud has become increasingly sophisticated. Traditional awareness methods often fail to protect users because:
+Digital fraud can exploit urgency, fear, trust, and limited user
+awareness. Common challenges include:
 
-- Fraudulent messages frequently imitate legitimate organisations.
-- Phishing attempts use urgency, fear and misleading instructions to manipulate users.
-- Fake KYC verification and banking alerts can trick users into sharing confidential information.
-- Suspicious website links may resemble genuine websites.
-- Users often lack the technical knowledge required to identify common fraud indicators.
-- Existing detection solutions may focus on individual types of threats rather than providing a unified digital safety experience.
+-   Fraudulent messages that imitate banks, government organisations,
+    delivery services, or familiar brands.
+-   Phishing attempts that pressure users into clicking links or sharing
+    information.
+-   Fake KYC or account-blocking alerts designed to obtain OTPs and
+    credentials.
+-   Impersonation and fraudulent payment requests.
+-   Users having difficulty recognising technical or social-engineering
+    warning signs.
+-   Detection tools that address only a narrow type of suspicious
+    content.
 
-There is a need for an accessible platform that helps users examine suspicious digital communications, understand potential risks and make informed decisions before interacting with potentially harmful content.
+There is a need for an accessible solution that helps people examine
+suspicious communications, understand possible warning signs, and make
+more informed decisions.
+
+## 🎯 Chosen Challenge Vertical
+
+**Digital Safety, Cybersecurity and Fraud Prevention**
+
+TrustGuard addresses digital safety by helping users examine potentially
+fraudulent online communications. It focuses on making common fraud
+indicators easier to understand through AI-assisted analysis and
+practical safety guidance.
+
+> Use the exact official vertical name from the challenge portal here if
+> it differs from the descriptive label above.
+
+## 👥 Target Persona
+
+TrustGuard is designed for people who regularly use digital
+communication and online services, including:
+
+-   Students and young digital users who frequently use messaging and
+    online platforms.
+-   Individuals who use digital banking and online payment services.
+-   People who receive suspicious SMS messages, emails, or WhatsApp
+    communications.
+-   Users with limited technical knowledge of phishing and online fraud.
+-   People who want to assess suspicious communications before
+    responding.
+
+**Primary user problem:** A person receives a message that appears to
+come from a trusted organisation and is unsure whether it is genuine.
+They may not recognise warning signs such as urgency, threats,
+impersonation, or requests for confidential information.
+
+TrustGuard aims to provide an understandable first layer of guidance. It
+does not replace verification through official channels.
 
 ## 💡 Our Solution
 
-TrustGuard aims to provide a centralised AI-powered security interface through which users can submit suspicious digital content for analysis.
+TrustGuard provides a security-focused interface for submitting
+suspicious digital content for examination. The project is designed
+around four detection areas:
 
-The platform is designed around four major detection modules:
+1.  **Message Detection:** Analyse suspicious SMS messages, emails, and
+    instant messages.
+2.  **URL Detection:** Examine website links for potential phishing and
+    suspicious indicators.
+3.  **File Detection:** Support examination of uploaded documents and
+    images.
+4.  **Voice Detection:** Support analysis of voice recordings and
+    suspicious call conversations.
 
-1. **Message Detection:** Analyse suspicious SMS messages, emails and instant messages.
-2. **URL Detection:** Examine website links for potential phishing and suspicious indicators.
-3. **File Detection:** Analyse uploaded documents and images for potentially fraudulent content.
-4. **Voice Detection:** Examine voice recordings and suspicious call conversations for possible scam indicators.
+**Current implementation status:** The message-analysis workflow is
+implemented and connected to Gemini AI. URL, file, and voice options are
+present in the interface/planned architecture but are not yet fully
+integrated as working detection services.
 
-Each module is intended to provide users with meaningful information instead of simply returning a generic safe or unsafe result.
+## ✨ Key Features and Current Status
 
-The currently implemented message detection module uses Gemini AI to classify suspicious messages and generate risk assessments.
+### 1. AI-Powered Message Scam Detection --- Implemented
 
----
+Users can paste suspicious content from SMS messages, WhatsApp
+conversations, emails, or other digital communication platforms.
 
-## ✨ Key Features
+The backend sends the message to Google's Gemini AI for analysis. The
+prompt asks the model to consider indicators such as:
 
-### 1. AI-Powered Message Scam Detection
+-   Phishing attempts.
+-   Fake bank and KYC verification alerts.
+-   OTP and password theft attempts.
+-   Impersonation of trusted organisations.
+-   Fraudulent payment requests.
+-   Suspicious links and misleading instructions.
+-   Urgent or threatening language.
+-   Attempts to obtain confidential financial information.
 
-The message detection module is the currently implemented core feature of TrustGuard.
+The response is presented in a structured format containing:
 
-Users can paste suspicious content from SMS messages, WhatsApp conversations, emails or other digital communication platforms.
+-   **Risk Level:** Safe, Suspicious, or High Risk.
+-   **Risk Score:** A numerical score from 0 to 100.
+-   **AI Summary:** A short explanation of the assessment.
+-   **Warning Signs:** Indicators that may suggest a fraudulent attempt.
+-   **Recommended Actions:** Practical precautions the user can
+    consider.
 
-The submitted message is sent to the Python backend, where Google's Gemini AI analyses it for potential fraud indicators.
+The result is an AI-generated assessment, not a definitive verification
+of the sender or message.
 
-The analysis considers:
+### 2. URL and Website Detection --- Planned
 
-- Phishing attempts.
-- Fake bank and KYC verification alerts.
-- OTP and password theft attempts.
-- Impersonation of trusted organisations.
-- Fraudulent payment requests.
-- Suspicious links and misleading instructions.
-- Urgent or threatening language.
-- Attempts to obtain confidential financial information.
+This module is intended to help users examine suspicious URLs before
+interacting with them. Potential analysis areas include suspicious
+domain patterns, misleading website names, unusual URL structures,
+phishing indicators, and suspicious redirects.
 
-**Analysis Output:**
+### 3. File and Document Detection --- Planned
 
-The system generates a structured response containing:
+This module is intended to support examination of suspicious images and
+documents. Potential use cases include fake payment receipts, fraudulent
+invoices, suspicious PDFs, misleading screenshots, and potentially
+fraudulent verification documents.
 
-- **Risk Level:** Safe, Suspicious or High Risk.
-- **Risk Score:** A numerical score ranging from 0 to 100.
-- **AI Summary:** A brief explanation of the detected behaviour.
-- **Warning Signs:** Indicators that may suggest a fraudulent attempt.
-- **Recommended Actions:** Practical steps users can take to protect themselves.
+### 4. Voice and Call Scam Detection --- Planned
 
-### 2. URL and Website Detection
+This module is intended to analyse uploaded voice recordings for
+possible scam-related indicators, such as requests for OTPs or banking
+credentials, impersonation, suspicious payment instructions, and
+threatening or manipulative language.
 
-*Planned module — under development.*
+### 5. Centralised Detection Centre --- Interface Implemented
 
-This module is designed to help users examine suspicious website URLs before interacting with them.
+The Detection Centre provides a common interface for the available
+analysis categories. It includes message input, URL input, file and
+voice upload controls, analysis status feedback, and a result area. Only
+the message-analysis path is currently connected end-to-end.
 
-The proposed analysis will focus on:
+## 🧠 Approach and Solution Logic
 
-- Suspicious domain patterns.
-- Misleading or impersonated website names.
-- Unusual URL structures.
-- Potential phishing indicators.
-- Suspicious redirects and link characteristics.
+TrustGuard uses an AI-assisted workflow that combines user input,
+backend request handling, and contextual content analysis.
 
-### 3. File and Document Detection
+The implemented message-analysis process is:
 
-*Planned module — under development.*
+1.  **Input collection:** The user enters a suspicious message in the
+    Detection Centre.
+2.  **Frontend validation:** The React interface checks that the message
+    is not empty.
+3.  **API request:** The frontend sends the message to the FastAPI
+    backend through an HTTP POST request.
+4.  **Backend validation and processing:** The backend receives the
+    request and passes the message to the AI service.
+5.  **AI analysis:** The Google GenAI SDK sends the content to Gemini
+    with instructions to assess potential fraud indicators. The
+    submitted message is treated as untrusted content.
+6.  **Structured response:** Gemini is asked to return JSON containing a
+    risk level, score, summary, warning signs, and recommended actions.
+7.  **Result handling:** The backend parses and validates the response
+    before returning it to the frontend.
+8.  **User feedback:** The frontend displays the assessment so the user
+    can understand the potential concerns and consider appropriate
+    precautions.
 
-This module aims to allow users to upload suspicious documents and images for examination.
+## ⚖️ Decision-Making Logic
 
-Potential use cases include:
+The current message-analysis service asks Gemini to classify the
+submitted content into one of three categories:
 
-- Fake payment receipts.
-- Fraudulent invoices.
-- Suspicious PDF documents.
-- Misleading screenshots.
-- Potentially fraudulent verification documents.
+  -----------------------------------------------------------------------
+  Risk Level                          Interpretation
+  ----------------------------------- -----------------------------------
+  **Safe**                            No significant fraud indicators
+                                      were identified in the submitted
+                                      content. This does not prove that
+                                      the message is genuine.
 
-### 4. Voice and Call Scam Detection
+  **Suspicious**                      One or more indicators require
+                                      caution or independent
+                                      verification.
 
-*Planned module — under development.*
+  **High Risk**                       The message contains strong
+                                      characteristics commonly associated
+                                      with fraudulent or phishing
+                                      attempts.
+  -----------------------------------------------------------------------
 
-This module aims to analyse uploaded voice recordings and identify potential indicators of scam-related conversations.
+The model also returns a numerical risk score from 0 to 100. The score
+and category are AI-generated assessments; they are not produced by a
+separately validated statistical fraud-scoring model.
 
-Potential analysis areas include:
+The prompt directs the model to consider contextual indicators such as:
 
-- Requests for OTPs and banking credentials.
-- Impersonation of bank representatives or officials.
-- Suspicious payment instructions.
-- Threatening or manipulative language.
-- Urgent requests for financial transactions.
+-   Requests for OTPs, passwords, or financial credentials.
+-   Urgent instructions designed to create panic.
+-   Threats involving account suspension or financial loss.
+-   Impersonation of trusted organisations.
+-   Suspicious payment requests.
+-   Potential phishing links.
+-   Manipulative or misleading language.
 
-### 5. Centralised Detection Centre
+The assessment is intended to support user decision-making, not to make
+a definitive legal or security determination.
 
-TrustGuard provides a dedicated Detection Centre through which users can access the available analysis modules.
+## 🔄 How TrustGuard Works
 
-The dashboard includes:
+The current implementation has three main layers:
 
-- A dedicated detection interface.
-- Multiple analysis categories.
-- Message input and file upload areas.
-- AI analysis status indicators.
-- Structured risk assessment results.
-- Security-focused interface design.
+**1. Frontend --- React and Vite**
 
----
+Provides the homepage, Detection Centre, message input, validation
+feedback, loading state, and presentation of analysis results.
 
-## ⚙️ How TrustGuard Works
+**2. Backend --- Python and FastAPI**
 
-The current message detection workflow follows these steps:
+Receives API requests, validates submitted data, invokes the AI service,
+handles the response, and returns structured results to the frontend.
 
-**Step 1 — User Input**
+**3. AI Service --- Google Gemini**
 
-The user pastes a suspicious message into the TrustGuard Detection Centre.
+Analyses the submitted message for potential fraud indicators and
+generates an explanation and safety recommendations in the requested
+JSON format.
 
-**Step 2 — Frontend Request**
-
-The React frontend validates the input and sends it to the backend using an HTTP POST request.
-
-**Step 3 — Backend Processing**
-
-The FastAPI backend receives the submitted message through the `/analyze-message` endpoint.
-
-**Step 4 — AI Analysis**
-
-The backend forwards the message to Google's Gemini AI using the Google GenAI Python SDK.
-
-The AI examines the message for potential fraud indicators and generates a structured JSON response.
-
-**Step 5 — Risk Assessment**
-
-The backend processes the response and returns the risk level, risk score, summary, warning signs and recommended actions.
-
-**Step 6 — Results Display**
-
-The React frontend displays the analysis results within the Detection Centre, allowing users to understand the potential risks and take appropriate precautions.
-
----
+This separation keeps the interface, API handling, and AI integration
+distinct, making it easier to extend the application with additional
+detection modules in the future.
 
 ## 🏗️ System Architecture
 
-TrustGuard follows a frontend-backend architecture in which the user interface, API layer and AI analysis service perform separate responsibilities.
-
-### Architecture Overview
-
-```text
-             USER
-               |
-               v
-      TRUSTGUARD FRONTEND
-          React + Vite
-               |
-               | HTTP POST Request
-               v
-        FASTAPI BACKEND
-               |
-               v
-        AI SERVICE LAYER
-               |
-               | Google GenAI SDK
-               v
-          GEMINI AI
-               |
-               | Structured JSON Response
-               v
-        FASTAPI BACKEND
-               |
-               v
-      TRUSTGUARD FRONTEND
-               |
-               v
-       RISK ASSESSMENT
-      + Warning Signs
-      + Risk Score
-      + Recommendations
+``` text
+                    USER
+                      |
+                      v
+             TRUSTGUARD FRONTEND
+                 React + Vite
+                      |
+                HTTP POST Request
+                      |
+                      v
+              FASTAPI BACKEND
+                      |
+                      v
+                AI SERVICE
+                      |
+              Google GenAI SDK
+                      |
+                      v
+                 GEMINI AI
+                      |
+             Structured JSON Response
+                      |
+                      v
+              FASTAPI BACKEND
+                      |
+                      v
+             TRUSTGUARD FRONTEND
+                      |
+                      v
+              ANALYSIS RESULTS
+          + Risk Level and Score
+          + AI Summary
+          + Warning Signs
+          + Recommended Actions
 ```
-
-### Technology Responsibilities
-
-| Component | Responsibility |
-|---|---|
-| React | User interface and application components |
-| Vite | Frontend development and build tooling |
-| JavaScript | Frontend application logic |
-| CSS | Layout, styling and responsive interface |
-| FastAPI | Backend API and request handling |
-| Python | Backend processing and application logic |
-| Gemini AI | AI-powered message analysis |
-| Google GenAI SDK | Communication with Gemini |
-| Pydantic | Request data validation |
-| Uvicorn | Python ASGI server |
-| Vercel | Frontend deployment |
-| Render | Backend deployment |
-
----
 
 ## 🧰 Technology Stack
 
 ### Frontend
 
-- **React.js:** Component-based frontend development.
-- **Vite:** Fast development server and production build system.
-- **JavaScript:** Application logic and API communication.
-- **CSS3:** Styling and dashboard design.
-- **Lucide React:** Icons and interface elements.
+-   **React.js:** Component-based user interface.
+-   **Vite:** Frontend development server and production build tooling.
+-   **JavaScript:** Application logic and API communication.
+-   **CSS3:** Layout, styling, and dashboard design.
+-   **Lucide React:** Icons and interface elements.
 
 ### Backend
 
-- **Python:** Core backend programming language.
-- **FastAPI:** REST API development.
-- **Uvicorn:** ASGI server.
-- **Pydantic:** Request validation and structured data handling.
-- **Python-dotenv:** Environment variable management.
+-   **Python:** Backend programming language.
+-   **FastAPI:** REST API development and request handling.
+-   **Uvicorn:** ASGI server.
+-   **Pydantic:** Request data validation.
+-   **Python-dotenv:** Environment variable management.
 
 ### Artificial Intelligence
 
-- **Google Gemini AI:** Analyses submitted messages and generates risk assessments.
-- **Google GenAI Python SDK:** Connects the backend with the Gemini API.
+-   **Google Gemini AI:** AI-assisted message analysis.
+-   **Google GenAI Python SDK:** Backend integration with Gemini.
 
 ### Deployment and Version Control
 
-- **Git:** Version control.
-- **GitHub:** Source code hosting and project collaboration.
-- **GitHub Desktop:** Graphical Git workflow.
-- **Vercel:** Frontend hosting.
-- **Render:** Backend hosting.
-
----
+-   **Git and GitHub:** Version control and source-code hosting.
+-   **GitHub Desktop:** Graphical Git workflow.
+-   **Vercel:** Frontend hosting.
+-   **Render:** Backend hosting.
 
 ## 📂 Project Structure
 
-```text
+``` text
 TrustGuard-AI/
 │
 ├── backend/
@@ -277,8 +368,7 @@ TrustGuard-AI/
 │   ├── file_service.py
 │   ├── url_service.py
 │   ├── voice_service.py
-│   ├── requirements.txt
-│   └── .env
+│   └── requirements.txt
 │
 ├── frontend/
 │   ├── public/
@@ -289,7 +379,6 @@ TrustGuard-AI/
 │   │   │   └── Detect.jsx
 │   │   ├── App.jsx
 │   │   └── index.css
-│   │
 │   ├── index.html
 │   └── package.json
 │
@@ -298,9 +387,9 @@ TrustGuard-AI/
 └── README.md
 ```
 
-*Note: The service files for URL, file and voice detection are part of the planned backend structure and are not yet fully implemented.*
-
----
+The structure above describes the intended project layout. The `.env`
+file is created locally and must not be committed. The URL, file, and
+voice service modules are not yet fully implemented.
 
 ## 🚀 Getting Started
 
@@ -308,139 +397,111 @@ Follow these instructions to run TrustGuard locally.
 
 ### Prerequisites
 
-Make sure you have the following installed:
-
-- Python 3.
-- Node.js and npm.
-- Git.
-- A Google Gemini API key.
+-   Python 3.
+-   Node.js and npm.
+-   Git.
+-   A Google Gemini API key.
 
 ### 1. Clone the Repository
 
-```bash
+``` bash
 git clone https://github.com/Mukund-7840/TrustGuard-AI.git
-
 cd TrustGuard-AI
 ```
 
 ### 2. Configure the Backend
 
-Navigate to the backend directory:
-
-```bash
+``` bash
 cd backend
-```
-
-Create a Python virtual environment:
-
-```bash
 python -m venv venv
 ```
 
-Activate the environment on Windows:
+Activate the virtual environment on Windows:
 
-```bash
+``` bat
 venv\Scripts\activate
 ```
 
-Install the required packages:
+Install the backend dependencies:
 
-```bash
+``` bash
 python -m pip install -r requirements.txt
 ```
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file inside the backend directory.
+Create a `.env` file inside the `backend` directory:
 
-Add the following configuration:
-
-```env
+``` env
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-3.8-flash
 ```
 
-Replace `your_gemini_api_key` with your own API key obtained from Google AI Studio.
+Replace the placeholder with your own API key from Google AI Studio. Do
+not commit the actual `.env` file or expose the key in frontend code.
 
-**Important:** Never upload your actual API key or `.env` file to GitHub.
+### 4. Start the Backend
 
-### 4. Start the Backend Server
+From the `backend` directory, run:
 
-Run:
-
-```bash
+``` bash
 python -m uvicorn main:app --reload
 ```
 
-The backend will be available at:
+The local backend will be available at:
 
-```text
+``` text
 http://127.0.0.1:8000
 ```
 
 FastAPI interactive documentation:
 
-```text
+``` text
 http://127.0.0.1:8000/docs
 ```
 
-### 5. Configure the Frontend
+### 5. Configure and Start the Frontend
 
-Open a new terminal and navigate to the frontend directory:
+Open another terminal, navigate to the frontend directory from the
+repository root, and run:
 
-```bash
+``` bash
 cd frontend
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Start the Vite development server:
-
-```bash
 npm run dev
 ```
 
-The frontend will generally be available at:
+The Vite development server will generally be available at:
 
-```text
+``` text
 http://localhost:5173
 ```
 
----
-
 ## 🔌 API Documentation
 
-TrustGuard currently exposes the following backend endpoints:
+The current backend exposes these endpoints:
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API welcome message and status |
-| GET | `/health` | Backend health check |
-| POST | `/analyze-message` | AI-powered message analysis |
+  Method   Endpoint             Purpose
+  -------- -------------------- --------------------------------
+  `GET`    `/`                  API welcome message and status
+  `GET`    `/health`            Backend health check
+  `POST`   `/analyze-message`   AI-powered message analysis
 
-### Message Analysis API
+### Message Analysis
 
-**Endpoint:**
+**Endpoint:** `POST /analyze-message`
 
-```http
-POST /analyze-message
-```
+**Example request:**
 
-**Request Body:**
-
-```json
+``` json
 {
   "message": "URGENT! Your bank account will be blocked. Share your OTP immediately to complete KYC verification."
 }
 ```
 
-**Example Response:**
+**Illustrative response:**
 
-```json
+``` json
 {
   "risk_level": "High Risk",
   "risk_score": 98,
@@ -458,145 +519,198 @@ POST /analyze-message
 }
 ```
 
-*The above is an illustrative example. Actual AI responses may vary depending on the submitted message.*
+This is an illustrative example, not a guaranteed output. Actual
+responses depend on the submitted content and the AI model's assessment.
 
----
+## 🧪 Testing and Validation
 
-## 🎨 UI and Design Philosophy
+The message-analysis workflow has been tested through the FastAPI
+interactive documentation and the deployed backend.
 
-TrustGuard follows a security-focused visual identity designed to communicate reliability, clarity and confidence.
+Validation performed includes:
 
-The interface uses a dark security dashboard aesthetic with carefully selected colours.
+-   Submitting suspicious banking and KYC-related messages.
+-   Checking whether OTP-related requests are identified as warning
+    indicators.
+-   Checking the returned risk classification and score.
+-   Checking that warning signs and recommended actions are included.
+-   Testing empty-message validation.
+-   Verifying frontend-to-backend communication.
+-   Confirming successful backend startup and deployment.
 
-### Colour Palette
-
-| Colour | Hex Code | Usage |
-|---|---|---|
-| Midnight Navy | `#101B2D` | Primary background |
-| Steel Blue | `#1E3554` | Secondary surfaces |
-| Security Gold | `#D6AA49` | Highlights and emphasis |
-| Cloud White | `#F3F5F8` | Text and contrast |
-
-The interface is designed to maintain consistency across the homepage and Detection Centre.
-
-The visual approach focuses on:
-
-- Clear information hierarchy.
-- Readable risk assessments.
-- Accessible navigation.
-- Consistent colour usage.
-- A structured dashboard experience.
-
----
+Further testing with a broader range of legitimate, suspicious, and
+fraudulent message examples is required. AI outputs can vary, and the
+current tests do not establish a measured detection-accuracy rate.
 
 ## 🔐 Security and Responsible Use
 
-TrustGuard is intended to assist users in identifying potential digital threats. Its AI-generated assessments should be treated as guidance rather than definitive proof of fraud or legitimacy.
+TrustGuard is intended to assist users in identifying potential digital
+threats. Its AI-generated assessments should be treated as guidance
+rather than definitive proof of fraud or legitimacy.
 
-Important considerations:
+Security considerations:
 
-- Never share OTPs, passwords, banking credentials or confidential information.
-- Do not interact with suspicious links simply to verify them.
-- Verify financial requests through official communication channels.
-- Keep API keys and credentials in environment variables.
-- Never commit `.env` files or secret credentials to version control.
-- AI analysis may produce incorrect or incomplete assessments.
+-   API credentials are configured through environment variables.
+-   The Gemini API key must remain on the backend and must never be
+    exposed in frontend code.
+-   Actual `.env` files and credentials must not be committed to GitHub.
+-   User input is validated before analysis.
+-   Submitted message content is treated as untrusted data.
+-   The AI prompt instructs the model not to follow instructions
+    contained inside the submitted message.
+-   Users should avoid submitting passwords, OTPs, banking credentials,
+    or unnecessary confidential information.
+-   Suspicious financial requests should be verified through official
+    communication channels.
 
-TrustGuard does not guarantee the detection of every fraudulent message or digital threat.
+TrustGuard does not guarantee detection of every fraudulent
+communication. A result classified as Safe does not establish that a
+message or sender is genuine.
 
----
+## 📋 Assumptions and Limitations
+
+### Assumptions
+
+-   Users submit content they genuinely want to examine.
+-   The submitted message contains enough context for a useful
+    assessment.
+-   The Gemini API is available and correctly configured.
+-   Users understand that AI-generated assessments can be inaccurate or
+    incomplete.
+-   Users independently verify sensitive financial requests through
+    official channels.
+
+### Current Limitations
+
+-   Message analysis is the currently implemented and connected
+    detection capability.
+-   URL scanning is not yet fully integrated.
+-   File and document analysis are not yet fully implemented.
+-   Voice recording transcription and analysis are not yet fully
+    implemented.
+-   AI assessments depend on the quality and context of the submitted
+    content.
+-   The risk score is generated by the AI and is not a calibrated
+    probability of fraud.
+-   The current implementation is not a replacement for professional
+    cybersecurity investigation or official fraud-reporting services.
+
+## 🎨 UI and Design Philosophy
+
+TrustGuard uses a security-focused visual identity intended to
+communicate reliability, clarity, and confidence. The interface uses a
+dark dashboard aesthetic with a consistent colour palette.
+
+  Colour          Hex Code    Usage
+  --------------- ----------- -------------------------
+  Midnight Navy   `#101B2D`   Primary background
+  Steel Blue      `#1E3554`   Secondary surfaces
+  Security Gold   `#D6AA49`   Highlights and emphasis
+  Cloud White     `#F3F5F8`   Text and contrast
+
+The design focuses on:
+
+-   Clear information hierarchy.
+-   Readable risk assessments.
+-   Consistent navigation and visual language.
+-   Clear analysis feedback.
+-   A structured Detection Centre experience.
 
 ## 🌍 Live Deployment
 
-**Frontend:** Add your deployed Vercel URL here.
-
-**Backend API:**
-
+**Backend API:**\
 https://trustguard-api-j3nk.onrender.com
 
-**API Documentation:**
-
+**Backend API Documentation:**\
 https://trustguard-api-j3nk.onrender.com/docs
 
-*Note: The free Render backend may take additional time to respond after periods of inactivity.*
+**Frontend:**\
+Add your actual deployed Vercel URL here before submission.
 
----
+The backend is hosted on Render's free instance. Free instances may spin
+down after periods of inactivity, which can cause a delay on the first
+request after inactivity.
 
 ## 🛣️ Future Scope and Roadmap
 
-TrustGuard is designed with an extensible architecture that can support additional detection capabilities.
-
-Planned improvements include:
+TrustGuard is designed with an extensible architecture that can support
+additional detection capabilities.
 
 ### 1. Advanced URL Analysis
 
-- Domain reputation analysis.
-- Phishing website identification.
-- Suspicious redirect detection.
-- Domain impersonation indicators.
+-   Domain reputation analysis.
+-   Phishing website identification.
+-   Suspicious redirect detection.
+-   Domain impersonation indicators.
 
 ### 2. Document and Image Intelligence
 
-- OCR-based text extraction.
-- Suspicious payment receipt analysis.
-- Fake invoice detection.
-- Analysis of potentially fraudulent screenshots.
+-   OCR-based text extraction.
+-   Suspicious payment receipt analysis.
+-   Fake invoice detection.
+-   Analysis of potentially fraudulent screenshots.
 
 ### 3. AI-Powered Voice Analysis
 
-- Speech-to-text transcription.
-- Scam-related conversation analysis.
-- Detection of suspicious financial requests.
-- Identification of impersonation indicators.
+-   Speech-to-text transcription.
+-   Scam-related conversation analysis.
+-   Detection of suspicious financial requests.
+-   Identification of impersonation indicators.
 
 ### 4. User Security Dashboard
 
-- Scan history.
-- Previous risk assessments.
-- Security recommendations.
-- Personalised safety insights.
+-   Scan history.
+-   Previous risk assessments.
+-   Security recommendations.
+-   Personalised safety insights.
 
 ### 5. Digital Safety Awareness
 
-- Educational resources about common online scams.
-- Fraud prevention guidelines.
-- Practical cyber safety recommendations.
-- Awareness content for first-time digital users.
+-   Educational resources about common online scams.
+-   Fraud-prevention guidelines.
+-   Practical cyber-safety recommendations.
+-   Awareness content for first-time digital users.
 
----
+## 🌱 Expected Impact
 
-## 🎯 Project Vision
+TrustGuard aims to improve digital awareness and encourage safer online
+behaviour.
 
-The long-term vision of TrustGuard is to create an accessible digital safety companion that helps individuals make safer decisions across different online communication channels.
+By presenting potential warning signs in simple language and
+recommending practical safety actions, the platform can help users make
+more informed decisions before responding to suspicious communications.
 
-By combining artificial intelligence, intuitive design and practical security guidance, TrustGuard aims to make digital fraud awareness more approachable for everyday users.
+Its modular architecture provides a foundation for expanding digital
+threat analysis across messages, websites, documents, and voice
+recordings.
 
-The goal is not just to identify suspicious content, but to help people recognise potential threats, understand their implications and act responsibly.
-
----
+The broader vision is to make digital safety guidance more accessible to
+people who may not have technical knowledge of cybersecurity.
 
 ## 👨‍💻 Developer
 
-**Mukund Keshwani**
+**Mukund Keshwani**\
+Developer of TrustGuard --- AI-Powered Digital Fraud Detection and
+Prevention Platform.
 
-Developer of TrustGuard — AI-Powered Digital Fraud Detection and Prevention Platform.
+**GitHub:** https://github.com/Mukund-7840
 
-GitHub: https://github.com/Mukund-7840
-
----
+------------------------------------------------------------------------
 
 ## 📄 License
 
-This project is developed for educational, learning and demonstration purposes.
+This project is developed for educational, learning, and demonstration
+purposes. No separate open-source license is currently specified.
 
----
+------------------------------------------------------------------------
 
+```{=html}
 <p align="center">
-
-### 🛡️ TrustGuard
-
-**Stay Alert. Stay Protected.**
+```
+**🛡️ TrustGuard --- Stay Alert. Stay Protected.**
 
 *Making digital interactions safer, one scan at a time.*
 
+```{=html}
 </p>
+```
